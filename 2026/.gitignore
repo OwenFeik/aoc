@@ -1,0 +1,5 @@
+build
+
+# AoC author prefers inputs not shared.
+**/input.txt 
+
