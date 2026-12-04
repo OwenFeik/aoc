@@ -1,3 +1,4 @@
+import Common (parseGrid)
 import Data.List (nub, sort)
 import Debug.Trace (trace)
 import Data.Ord
@@ -32,11 +33,6 @@ lineSquares m y =
 
 part1 :: Map -> Int
 part1 m = sum . map (lineSquares m) $ [0..length m - 1]
-
-gridToCells :: [[Char]] -> Map
-gridToCells lines =
-  let charToCell c = if c == '#' then Tree else Empty in
-    map (map charToCell) lines
 
 type Point = (Int, Int)
 type Square = (Point, Point, Point, Point)
@@ -93,7 +89,7 @@ part2 m =
 
 main = do
   input <- readFile "day3/input.txt"
-  let grid = gridToCells (lines input)
+  let grid = parseGrid input (\c -> if c == '#' then Tree else Empty)
   putStrLn $ "Part 1: " ++ show (part1 grid)
   putStrLn $ "Part 2: " ++ show (part2 grid)
 
